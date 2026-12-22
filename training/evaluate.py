@@ -4,7 +4,7 @@ import torch
 from environment.snake_env import SnakeEnv
 from agent.agent import DQNAgent
 
-def watch_ai():
+def watch_simulation():
     pygame.init()
     env=SnakeEnv()
     agent=DQNAgent()
@@ -35,4 +35,4 @@ def watch_ai():
                 sys.exit()
 
 if __name__=="__main__":
-    watch_ai()
+    watch_simulation()
