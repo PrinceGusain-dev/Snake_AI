@@ -9,7 +9,6 @@ HEIGHT = 600
 CELL_SIZE = 20
 FPS = 10
 BACKGROUND = (25, 25, 25)
-GRID_COLOR = (45, 45, 45)
 
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("Snake AI")

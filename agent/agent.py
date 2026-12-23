@@ -2,10 +2,10 @@ import torch
 import random
 from agent.trainer import Trainer
 from agent.model import LinearQnet
-from agent.memory import ReplayMemory
+from agent.memory import Memory
 
 class DQNAgent:
-    def __init__(self,lr=0.001,gamma=0.9,epsilon=1.0,epsilon_min=0.01,epsilon_decay=0.995,batch_size=64):
+    def __init__(self,lr=0.001,gamma=0.9,epsilon=1.0,epsilon_min=0.01,epsilon_decay=0.997,batch_size=256):
         self.lr=lr
         self.gamma=gamma
         self.epsilon=epsilon
@@ -14,7 +14,7 @@ class DQNAgent:
         self.batch_size=batch_size
         self.model=LinearQnet()
         self.target_model=LinearQnet()
-        self.ReplayMemory=ReplayMemory()
+        self.Memory=Memory()
         self.Trainer=Trainer(self.model,self.target_model,self.lr,self.gamma)
 
         self.update_target_network()
@@ -29,16 +29,16 @@ class DQNAgent:
             return torch.argmax(q_values).item()
 
     def remember(self,state,action,reward,next_state,done):
-        self.ReplayMemory.push(state,action,reward,next_state,done)
+        self.Memory.push(state,action,reward,next_state,done)
 
     def train_long_memory(self):
-        if not self.ReplayMemory:
+        if not self.Memory:
             return
         
-        if len(self.ReplayMemory)<self.batch_size:
-            mini_batch=self.ReplayMemory.sample(len(self.ReplayMemory))
+        if len(self.Memory)<self.batch_size:
+            mini_batch=self.Memory.sample(len(self.Memory))
         else:
-            mini_batch=self.ReplayMemory.sample(self.batch_size)
+            mini_batch=self.Memory.sample(self.batch_size)
         
         states,actions,rewards,next_states,dones=zip(*mini_batch)
         self.Trainer.train_step(states,actions,rewards,next_states,dones)

@@ -3,7 +3,7 @@ from agent.agent import DQNAgent
 from training.train import plot_scores
 import torch
 
-def train(iterations=1000):
+def train(iterations=2000):
     env=SnakeEnv()
     agent=DQNAgent()
     scores=[]
@@ -34,5 +34,5 @@ def train(iterations=1000):
     return scores
         
 if __name__=="__main__":
-    scores=train(iterations=1000)
+    scores=train()
     plot_scores(scores)

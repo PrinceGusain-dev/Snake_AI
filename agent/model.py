@@ -1,5 +1,4 @@
 import torch.nn as nn
-import torch.nn.functional as func
 
 class LinearQnet(nn.Module):
     def __init__(self,input_size=11,hidden_size=256,output_size=3):

@@ -2,7 +2,7 @@ from environment.snake_env import SnakeEnv
 from agent.q_agent import QAgent
 import matplotlib.pyplot as plt
 
-def train(iterations=1000):
+def train(iterations=2000):
     env=SnakeEnv()
     agent=QAgent()
     scores=[]

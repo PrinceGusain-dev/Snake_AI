@@ -1,261 +1,91 @@
-# 🐍 Snake AI — Reinforcement Learning from Scratch
+# Snake AI — Reinforcement Learning from Scratch
 
-An AI-powered Snake game built from scratch using Python, Pygame, and Reinforcement Learning.
+A Snake game built from scratch with Python and Pygame, trained to play on its own using **Q-Learning** and a **Deep Q-Network (DQN)** in PyTorch.
 
-The goal of this project is to develop an autonomous Snake-playing agent that learns to navigate the game, collect food, avoid collisions, and maximize its score through trial and error.
-
-Rather than hardcoding movement strategies, the agent will learn optimal behavior through interaction with its environment, using rewards, penalties, and experience.
-
-This project explores two reinforcement learning approaches: **Q-Learning** and **Deep Q-Networks (DQN)**, allowing us to understand how traditional reinforcement learning can evolve into deep reinforcement learning.
+Instead of hardcoding rules, the snake learns by trial and error—exploring the grid, earning rewards for eating food and moving smartly, and avoiding walls and itself.
 
 ---
 
-## 🎯 Project Objectives
-
-- Build a complete Snake game environment from scratch.
-- Implement an autonomous agent capable of playing Snake.
-- Understand and implement fundamental Reinforcement Learning concepts.
-- Train an agent using Q-Learning.
-- Extend the learning system using Deep Q-Networks (DQN).
-- Compare the performance of traditional and deep reinforcement learning approaches.
-- Visualize the agent's learning progress and gameplay.
-- Develop a standalone application that allows users to watch and interact with the trained AI.
-
-## 🧠 Learning Approaches
-
-### 1. Q-Learning
-
-The first implementation will use traditional Q-Learning.
-
-The agent will learn the value of taking different actions in different states using a Q-table.
-
-Key concepts:
-- State and action representation
-- Rewards and penalties
-- Q-values
-- Bellman equation
-- Learning rate and discount factor
-- Exploration vs. exploitation
-- Epsilon-greedy strategy
-
-### 2. Deep Q-Network (DQN)
-
-The second implementation will replace the Q-table with a neural network.
-
-The network will approximate Q-values and learn which actions are most beneficial in a given state.
-
-Key concepts:
-- Neural networks
-- Experience replay
-- Target networks
-- Loss functions
-- Backpropagation
-- Gradient-based optimization
-- Exploration strategies
-
-The objective is to compare both approaches in terms of learning efficiency, stability, and gameplay performance.
-
-## ⚙️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| Pygame | Game development and visualization |
-| NumPy | Numerical computations |
-| PyTorch | Neural network and DQN implementation |
-| Matplotlib | Training graphs and performance visualization |
-
-## 🎮 Game Environment
-
-The game will use a grid-based environment in which the agent interacts with the Snake game.
-
-**Initial game configuration:**
-
-| Parameter | Value |
-|---|---|
-| Window size | 600 × 600 pixels |
-| Grid cell size | 20 × 20 pixels |
-| Grid dimensions | 30 × 30 |
-| Initial FPS | 10 |
-| Action space | Straight, Left, Right |
-
-### State Representation
-
-The initial DQN agent will receive an 11-feature state representation:
-
-- Danger straight
-- Danger right
-- Danger left
-- Moving left
-- Moving right
-- Moving up
-- Moving down
-- Food left
-- Food right
-- Food up
-- Food down
-
-### Reward System
-
-An initial reward configuration will be used:
-
-| Event | Reward |
-|---|---:|
-| Eating food | +10 |
-| Collision with wall | -10 |
-| Collision with itself | -10 |
-| Normal movement | -0.01 |
-
-These values may be adjusted through experimentation to improve training behavior.
-
-## 🏗️ Project Architecture
+## What's Inside
 
 ```text
-Snake-AI/
-│
-├── game/
-│   ├── __init__.py
+Snake AI/
+├── game/               # Snake, food, and core Pygame loop
 │   ├── snake.py
 │   ├── food.py
 │   └── game.py
-│
-├── environment/
-│   ├── __init__.py
-│   ├── snake_env.py
-│   ├── state.py
-│   └── rewards.py
-│
-├── agent/
-│   ├── __init__.py
-│   ├── model.py
-│   ├── trainer.py
-│   ├── agent.py
-│   └── memory.py
-│
-├── training/
-│   ├── __init__.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── plot_results.py
-│
-├── models/
-│   └── best_model.pth
-│
-├── logs/
-│
-├── main.py
-├── requirements.txt
-└── README.md
+├── environment/        # RL environment wrapper, state, and rewards
+│   ├── state.py        # 11-feature state (danger, direction, food)
+│   ├── rewards.py      # Food, collision, and distance/danger shaping
+│   └── snake_env.py
+├── agent/              # Q-Learning and DQN agents
+│   ├── q_agent.py      # Tabular Q-Learning agent
+│   ├── model.py        # LinearQnet (PyTorch neural network)
+│   ├── memory.py       # Experience replay buffer
+│   ├── trainer.py      # Bellman update + target network training
+│   └── agent.py        # DQNAgent
+├── training/           # Training and evaluation scripts
+│   ├── train.py        # Train Q-Learning agent
+│   ├── train_dqn.py    # Train DQN agent
+│   └── evaluate.py     # Watch the trained AI play in Pygame
+├── models/             # Saved model weights (best_model.pth)
+├── plots/              # Saved training charts
+├── experiments.ipynb   # Hyperparameter & reward shaping experiments
+└── main.py             # Play the Snake game yourself
 ```
 
-*The architecture will evolve as development progresses.*
+---
 
-## 🚀 Development Roadmap
+## How the AI Sees & Learns
 
-The project will be developed incrementally:
+- **Grid:** 600×600 window with 20×20 cells (30×30 grid).
+- **Actions:** `0` (straight), `1` (turn right), `2` (turn left).
+- **State (11 features):**
+  - Danger straight, right, left
+  - Current direction (up, down, left, right)
+  - Food position relative to head (up, down, left, right)
+- **Rewards:**
+  - Eat food: `+100`
+  - Crash (wall or self): `-100`
+  - Step penalty: `-0.1`
+  - Moving closer / farther from food: `+1.0` / `-1.0`
+  - Next cell safe / dangerous: `+0.5` / `-2.0`
 
-- [ ] **Phase 1:** Set up the development environment and Pygame window.
-- [ ] **Phase 2:** Implement the complete Snake game engine.
-- [ ] **Phase 3:** Develop the RL-compatible game environment.
-- [ ] **Phase 4:** Implement state, action, and reward representations.
-- [ ] **Phase 5:** Implement the Q-Learning algorithm.
-- [ ] **Phase 6:** Train and evaluate the Q-Learning agent.
-- [ ] **Phase 7:** Implement the DQN neural network.
-- [ ] **Phase 8:** Implement experience replay and target networks.
-- [ ] **Phase 9:** Train and evaluate the DQN agent.
-- [ ] **Phase 10:** Compare Q-Learning and DQN performance.
-- [ ] **Phase 11:** Develop the final AI gameplay application.
+### How Learning Works
 
-## 📊 Performance Evaluation
+Both agents start by exploring randomly and gradually shift to using what they've learned as `epsilon` decays (**epsilon-greedy**):
 
-The agent's performance will be evaluated using:
+- **Q-Learning (`q_agent.py`):** Stores a lookup table (`q_table`) mapping each 11-feature state to scores for the 3 actions. After every step, it updates the table using the Bellman equation based on the reward received and the best future score from the next state.
+- **Deep Q-Network (`agent.py`, `model.py`, `trainer.py`, `memory.py`):** Replaces the lookup table with a PyTorch neural network (`11 → 256 → 3`) that predicts Q-values. It saves past moves in a **replay memory** and trains on random mini-batches after each game, while a separate **target network** (synced every 10 episodes) keeps target values steady during training.
 
-- Average score across multiple episodes.
-- Maximum score achieved.
-- Average survival time.
-- Food collected per episode.
-- Number of episodes required to improve.
-- Training loss and learning stability.
+---
 
-Training progress will be visualized using graphs to understand how the agent improves over time.
+## How to Run
 
-## 💻 Installation and Setup
-
-### Prerequisites
-
-- Python 3.10 or later
-- pip
-- VS Code or any Python-compatible IDE
-
-### 1. Clone the repository
-
-```bash
-git clone <repository-url>
-cd Snake-AI
-```
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv venv
-```
-
-### 3. Activate the environment
-
-Windows:
-
-```powershell
-.\venv\Scripts\activate
-```
-
-### 4. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Run the application
-
+Play the game yourself with arrow keys:
 ```bash
 python main.py
 ```
 
-*Note: Installation and execution instructions will be updated as individual components are implemented.*
+Train the Q-Learning agent:
+```bash
+python -m training.train
+```
 
-## 🔮 Future Enhancements
+Train the DQN agent (saves the best weights to `models/best_model.pth`):
+```bash
+python -m training.train_dqn
+```
 
-Potential extensions after completing the core project:
+Watch the trained DQN play in Pygame:
+```bash
+python -m training.evaluate
+```
 
-- Human vs AI gameplay.
-- Watch AI training in real time.
-- Save and load trained models.
-- Adjustable training speed.
-- Training statistics dashboard.
-- Experiment with different state representations.
-- Reward-function optimization.
-- Compare different neural network architectures.
-- Experiment with additional reinforcement learning algorithms.
-
-## 📚 Learning Outcomes
-
-Through this project, the aim is to gain practical experience with:
-
-- Reinforcement Learning fundamentals.
-- Q-Learning and Deep Q-Learning.
-- Neural network implementation using PyTorch.
-- Designing custom game environments.
-- Agent-environment interaction.
-- Model training and evaluation.
-- Experimentation and performance optimization.
-
-## 📌 Project Philosophy
-
-This project is being developed with a learning-first, implementation-from-scratch approach.
-
-The objective is not simply to produce an AI that plays Snake, but to understand how an intelligent agent learns, makes decisions, evaluates outcomes, and improves through experience.
-
-**Built to learn. Trained to improve. 🐍**
+To compare different batch sizes, epsilon decay rates, and reward shaping runs, open and run [experiments.ipynb](experiments.ipynb).
 
 ---
 
-*Project status: In Development*
+## Experiment Highlight
+
+Adding distance and danger shaping (`+1 / -1` for moving toward/away from food and `+0.5 / -2` for safe/dangerous next cells) boosted the DQN agent to a **best score of 74** and a **last-100 episode average of 31.44**.

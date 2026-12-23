@@ -1,7 +1,7 @@
 from collections import deque
 import random
 
-class ReplayMemory:
+class Memory:
     def __init__(self,max_size=100_000):
         self.max_size=max_size
         self.memory=deque(maxlen=max_size)
