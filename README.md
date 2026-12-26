@@ -56,7 +56,7 @@ Snake AI/
 Both agents start by exploring randomly and gradually shift to using what they've learned as `epsilon` decays (**epsilon-greedy**):
 
 - **Q-Learning (`q_agent.py`):** Stores a lookup table (`q_table`) mapping each 11-feature state to scores for the 3 actions. After every step, it updates the table using the Bellman equation based on the reward received and the best future score from the next state.
-- **Deep Q-Network (`agent.py`, `model.py`, `trainer.py`, `memory.py`):** Replaces the lookup table with a PyTorch neural network (`11 → 256 → 3`) that predicts Q-values. It saves past moves in a **replay memory** and trains on random mini-batches after each game, while a separate **target network** (synced every 10 episodes) keeps target values steady during training.
+- **Deep Q-Network (`agent.py`, `model.py`, `trainer.py`, `memory.py`):** Replaces the lookup table with a PyTorch neural network (`11 → 256 → 3`) that predicts Q-values. It saves past moves in a **replay memory** and trains on random mini-batches after each game, while a separate **target network** (synced every 10 iterations) keeps target values steady during training.
 
 ---
 
@@ -88,4 +88,4 @@ To compare different batch sizes, epsilon decay rates, and reward shaping runs, 
 
 ## Experiment Highlight
 
-Adding distance and danger shaping (`+1 / -1` for moving toward/away from food and `+0.5 / -2` for safe/dangerous next cells) boosted the DQN agent to a **best score of 74** and a **last-100 episode average of 31.44**.
+Adding distance and danger shaping (`+1 / -1` for moving toward/away from food and `+0.5 / -2` for safe/dangerous next cells) boosted the DQN agent to a **best score of 70** and a **last-100 iterations average of 30.70** with the **peak score of 76** across all experiments.
